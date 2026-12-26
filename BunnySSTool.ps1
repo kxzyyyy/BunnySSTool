@@ -31,7 +31,8 @@ $ToolData = @(
     @{ Name="SystemInformer";       Desc="In-depth process, handle, and kernel-level explorer";          Category="Others";      Type="Link";    URL="https://www.systeminformer.com/canary" },
     @{ Name="Luyten";               Desc="Java reverse-engineering GUI built on the Procyon engine";      Category="Others";      Type="EXE";     URL="https://github.com/deathmarine/Luyten/releases/latest" },
     @{ Name="ToolsDownloader++";    Desc="All-in-one downloader for popular SS checking utilities";       Category="Others";      Type="Link";    URL="https://detect.ac/tool/ToolsDownloader++" },
-    @{ Name="Yarps ModAnalyzer";    Desc="Mod analyzer that inspects files for tampering and cheat hooks"; Category="Others";      Type="Powershell"; Command="Invoke-Expression (Invoke-RestMethod 'https://raw.githubusercontent.com/YarpLetapStan/PowershellScripts/refs/heads/main/YarpsModAnalyzer6.0.ps1')" }
+    @{ Name="Yarps ModAnalyzer";    Desc="Mod analyzer that inspects files for tampering and cheat hooks"; Category="Others";      Type="Powershell"; Command="Invoke-Expression (Invoke-RestMethod 'https://raw.githubusercontent.com/YarpLetapStan/PowershellScripts/refs/heads/main/YarpsModAnalyzer6.0.ps1')" },
+    @{ Name="P1AE ClassLoaderDump"; Desc="Dumps live javaw class loaders and their loaded classes (p1aegg)"; Category="Others"; Type="Powershell"; Command="Invoke-Expression (Invoke-RestMethod 'https://raw.githubusercontent.com/p1aegg/powershell/main/ClassLoaderDump.ps1')" }
 )
 
 $Categories = @("All","Orbdiff","Spokwn","MeowTonynoh","PraiseLilly","RedLotus","Others")
@@ -489,6 +490,45 @@ if ($gifPath) {
                                 <Setter Property="Foreground" Value="#E8E7ED"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="MinWidth" Value="8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Margin="2,0,0,0">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="ThumbBd" Background="#2A3450" CornerRadius="3"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="Background" Value="#8B7FC7"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="Background" Value="#8B7FC7"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

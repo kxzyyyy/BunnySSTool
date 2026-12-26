@@ -45,6 +45,7 @@ powershell -ExecutionPolicy Bypass -Command "Invoke-Expression (Invoke-RestMetho
 | SystemInformer      | Others       |
 | Luyten              | Others       |
 | ToolsDownloader++   | Others       |
+| P1AE ClassLoaderDump | Others      |
 
 
 ## Disclaimer
